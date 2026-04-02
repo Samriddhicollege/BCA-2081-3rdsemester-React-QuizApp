@@ -18,7 +18,7 @@ function AppContent() {
 
   // App Routing State
   const [screen, setScreen] = useState("home"); // home | quiz | result | manage
-  
+
   // Quiz History LocalStorage
   const [quizHistory, setQuizHistory] = useLocalStorage("quizHistory", []);
 
@@ -31,7 +31,7 @@ function AppContent() {
 
   const startQuiz = (category) => {
     const questionsToPlay = initialQuestions[category] || [];
-    
+
     setCurrentQuestions(questionsToPlay);
     setCurrentCategory(category);
     setCurrentScore(0);
@@ -46,7 +46,7 @@ function AppContent() {
       score: currentScore,
       total: currentQuestions.length
     };
-    
+
     setQuizHistory([newHistory, ...quizHistory]);
     setScreen("result");
   };
